@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(){try{var t=localStorage.getItem("anialkashi-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script><meta name="theme-color" content="#ffffff"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>AniAlkashiDub</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -872,6 +872,10 @@
     .ny-toggle { transition: none; }
   }
 
+  /* Переключатель языка */
+  .lang { display: inline-flex; gap: 4px; }
+  .lang-btn { padding: 8px 12px; }
+
   /* Подвал */
   .foot {
     display: flex;
@@ -901,6 +905,56 @@
   }
 </style>
 
+<style id="theme-dark">
+  /* Тёмная тема: звёздное небо. Светлая тема не изменена, всё ниже работает только при data-theme="dark". */
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:none}
+  .theme-toggle{padding:8px 11px}
+  .tt{position:relative;display:block;width:18px;height:18px}
+  .tt svg{position:absolute;inset:0;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s cubic-bezier(.34,1.35,.5,1),opacity .35s ease}
+  .tt-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+  .theme-veil{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;transition:opacity .3s ease}
+  html.theme-vt::view-transition-old(root),html.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  .calm .tt svg{transition:none}
+
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --snow:#0a0e24; --white:rgba(24,22,62,.82); --blush:rgba(249,180,205,.13); --petal:rgba(249,180,205,.22);
+    --ink:#f4eaf5; --ink-soft:#bfb3d6; --on-pink:#4f3a46;
+    --feature:linear-gradient(135deg,#5a2a74 0%,#8a3388 55%,#a83f7f 100%); --feature-edge:rgba(249,180,205,.38);
+    --night-card:linear-gradient(135deg,rgba(30,27,78,.88),rgba(52,30,86,.82));
+  }
+  :root[data-theme="dark"] #stars{display:block}
+  :root[data-theme="dark"] .tt-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+  :root[data-theme="dark"] .tt-moon{opacity:1;transform:none}
+  :root[data-theme="dark"] body{
+    background-color:var(--snow);
+    background-image:
+      radial-gradient(55vmax 38vmax at 90% -6%,rgba(131,92,214,.34) 0%,rgba(131,92,214,0) 62%),
+      radial-gradient(48vmax 36vmax at -8% 42%,rgba(242,141,178,.16) 0%,rgba(242,141,178,0) 62%),
+      radial-gradient(90vmax 34vmax at 50% 112%,rgba(232,102,143,.26) 0%,rgba(232,102,143,0) 70%),
+      linear-gradient(180deg,#04061a 0%,#0a1030 42%,#14123f 78%,#231640 100%);
+  }
+  :root[data-theme="dark"] ::selection{background:rgba(242,141,178,.45);color:#fff}
+  :root[data-theme="dark"] h1 .dub{text-shadow:0 0 30px rgba(242,141,178,.45)}
+  :root[data-theme="dark"] .panel{background:rgba(14,15,46,.58);box-shadow:0 30px 70px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05)}
+  :root[data-theme="dark"] .work,:root[data-theme="dark"] .suggest{background:var(--night-card)}
+  :root[data-theme="dark"] .link--main,:root[data-theme="dark"] .work--main,:root[data-theme="dark"] .step--final,:root[data-theme="dark"] .join{background:var(--feature);border-color:var(--feature-edge)}
+  :root[data-theme="dark"] :is(.avatar,.step-num,.suggest-ico,.work-btn,.suggest-btn,.to-top,.ny-toggle[aria-pressed="true"],.eyebrow.ny-greet){color:var(--on-pink)}
+  :root[data-theme="dark"] .avatar{box-shadow:0 0 18px -4px rgba(249,180,205,.5)}
+  :root[data-theme="dark"] .step--final .step-num{background:#fff}
+  :root[data-theme="dark"] .work--main .work-bg{opacity:.12}
+  :root[data-theme="dark"] .join::before{background:rgba(255,255,255,.07)}
+  :root[data-theme="dark"] .join::after{background:rgba(255,255,255,.05)}
+  :root[data-theme="dark"] .join-roles li{background:rgba(255,255,255,.14)}
+  :root[data-theme="dark"] .join-btn{background:#fff4f9;color:var(--on-pink);box-shadow:0 16px 36px -14px rgba(0,0,0,.55)}
+  :root[data-theme="dark"] .join-btn-handle{color:#84687a}
+  :root[data-theme="dark"] .join-btn:not(:hover) .ico{background:#ffe3ee}
+  :root[data-theme="dark"] .faq-a a,:root[data-theme="dark"] .foot a:hover{color:#ff9fc2}
+  :root[data-theme="dark"] .sun{box-shadow:0 0 0 14px rgba(255,255,255,.07),0 0 0 15px rgba(249,180,205,.35),0 0 90px 8px rgba(249,200,225,.28),0 40px 90px -30px rgba(242,141,178,.5)}
+  :root[data-theme="dark"] .branch{filter:drop-shadow(0 0 10px rgba(249,180,205,.35))}
+  :root[data-theme="dark"] .branch>g[stroke]{stroke:#c7a2b8}
+</style>
+
 <div class="garland" aria-hidden="true">
   <ul>
     <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
@@ -908,6 +962,7 @@
   </ul>
 </div>
 
+<canvas id="stars" aria-hidden="true"></canvas>
 <canvas id="sakura" aria-hidden="true"></canvas>
 
 <div class="wrap">
@@ -931,6 +986,17 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>
         Новый год
       </button>
+      <button type="button" class="ny-toggle theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема">
+        <span class="tt" aria-hidden="true">
+          <svg class="tt-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="tt-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </span>
+      </button>
+      <span class="lang" role="group" aria-label="Language / Язык">
+        <button type="button" class="ny-toggle lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="ny-toggle lang-btn" data-lang="uk" aria-pressed="false">UA</button>
+        <button type="button" class="ny-toggle lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </span>
     </nav>
   </header>
 
@@ -1128,7 +1194,7 @@
             <span class="avatar" aria-hidden="true">A</span>
             <span class="member-info">
               <span class="member-name">Akishiro</span>
-              <span class="roles"><span class="role">Голос</span><span class="role">Звукорежиссёр</span><span class="role">Сценарист</span></span>
+              <span class="roles"><span class="role">Руководитель</span><span class="role">Голос</span><span class="role">Звукорежиссёр</span><span class="role">Сценарист</span></span>
             </span>
           </li>
           <li class="member">
@@ -1174,9 +1240,9 @@
             </span>
           </li>
           <li class="member">
-            <span class="avatar" aria-hidden="true">V</span>
+            <span class="avatar" aria-hidden="true">S</span>
             <span class="member-info">
-              <span class="member-name">Vyl3r</span>
+              <span class="member-name">Slava</span>
               <span class="roles"><span class="role">Голос</span><span class="role">Сценарист</span></span>
             </span>
           </li>
@@ -1512,7 +1578,10 @@
     nyOn = on;
     root.classList.toggle('ny', on);
     if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (greet) greet.textContent = new Date().getMonth() === 11 ? 'С наступающим Новым годом!' : 'С Новым годом!';
+    if (greet) {
+      greet.textContent = new Date().getMonth() === 11 ? 'С наступающим Новым годом!' : 'С Новым годом!';
+      if (window.aaApply) window.aaApply(greet);
+    }
     if (save) {
       try { localStorage.setItem(STORE_KEY, on ? 'on' : 'off'); } catch (e) {}
     }
@@ -1628,6 +1697,329 @@
   try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
   setNY(saved === 'on' ? true : saved === 'off' ? false : inSeason(), false);
   start();
+})();
+</script>
+
+<script>
+/* Языки: русский (исходный текст в разметке), украинский, английский. Формат записи: 'русский текст': ['украинский', 'английский'] */
+(function () {
+  var LANGS = ['ru', 'uk', 'en'];
+  var LANG_KEY = 'anialkashi-lang';
+  var T = {
+    'Разделы сайта': ['Розділи сайту', 'Site sections'],
+    'Соцсети': ['Соцмережі', 'Social'],
+    'Работы': ['Роботи', 'Works'],
+    'Процесс': ['Процес', 'Process'],
+    'Состав': ['Склад', 'Team'],
+    'Вопросы': ['Питання', 'FAQ'],
+    'Набор': ['Набір', 'Join'],
+    'Анимации': ['Анімації', 'Animations'],
+    'Включить или выключить анимации': ['Увімкнути або вимкнути анімації', 'Turn animations on or off'],
+    'Новый год': ['Новий рік', 'New Year'],
+    'Тёмная тема': ['Темна тема', 'Dark theme'],
+    'Любительская студия озвучки аниме': ['Аматорська студія озвучення аніме', 'Amateur anime dubbing studio'],
+    'С наступающим Новым годом!': ['З наступаючим Новим роком!', 'Happy upcoming New Year!'],
+    'С Новым годом!': ['З Новим роком!', 'Happy New Year!'],
+    'Даём аниме новый голос. Следи за озвучками и новостями студии в наших соцсетях.': ['Даруємо аніме новий голос. Стеж за озвученнями та новинами студії в наших соцмережах.', 'We give anime a new voice. Follow our dubs and studio news on social media.'],
+    'Канал студии · @anialkashidubbing': ['Канал студії · @anialkashidubbing', 'Studio channel · @anialkashidubbing'],
+    'Аккаунт студии · @anialkashidubbing': ['Акаунт студії · @anialkashidubbing', 'Studio account · @anialkashidubbing'],
+    'Логотип студии AniAlkashiDub': ['Логотип студії AniAlkashiDub', 'AniAlkashiDub studio logo'],
+    'Наши работы': ['Наші роботи', 'Our works'],
+    'Все озвучки студии находятся в Telegram-канале и TikTok.': ['Усі озвучення студії є в Telegram-каналі та TikTok.', 'All of the studio’s dubs are on our Telegram channel and TikTok.'],
+    'Telegram-канал': ['Telegram-канал', 'Telegram channel'],
+    'Работы студии собраны в нашем канале.': ['Роботи студії зібрані в нашому каналі.', 'The studio’s works are collected in our channel.'],
+    'Смотреть работы': ['Дивитися роботи', 'View works'],
+    'Работы студии в нашем аккаунте.': ['Роботи студії в нашому акаунті.', 'The studio’s works on our account.'],
+    'Предложи аниме': ['Запропонуй аніме', 'Suggest an anime'],
+    'Хочешь, чтобы мы озвучили что-то конкретное? Напиши нам в Telegram, а мы обсудим твою идею с командой.': ['Хочеш, щоб ми озвучили щось конкретне? Напиши нам у Telegram, а ми обговоримо твою ідею з командою.', 'Want us to dub something specific? Message us on Telegram and we’ll discuss your idea with the team.'],
+    'Предложить аниме': ['Запропонувати аніме', 'Suggest an anime'],
+    'Как мы работаем': ['Як ми працюємо', 'How we work'],
+    'Шесть шагов от выбора аниме до релиза.': ['Шість кроків від вибору аніме до релізу.', 'Six steps from picking an anime to release.'],
+    'Выбираем аниме': ['Обираємо аніме', 'Picking the anime'],
+    'Обсуждаем с командой, какое аниме озвучить лучше всего.': ['Обговорюємо з командою, яке аніме озвучити найкраще.', 'We discuss with the team which anime is best to dub.'],
+    'Готовим текст': ['Готуємо текст', 'Preparing the script'],
+    'Путь зависит от того, какая это озвучка.': ['Шлях залежить від того, яке це озвучення.', 'The path depends on the type of dub.'],
+    'Рофл-озвучка': ['Рофл-озвучення', 'Rofl dub'],
+    'Пишем сценарий': ['Пишемо сценарій', 'We write a script'],
+    'Обычное аниме': ['Звичайне аніме', 'Regular anime'],
+    'Ищем перевод': ['Шукаємо переклад', 'We find a translation'],
+    'Озвучиваем': ['Озвучуємо', 'Voice recording'],
+    'Записываем голоса для персонажей.': ['Записуємо голоси для персонажів.', 'We record voices for the characters.'],
+    'Сводим звук': ['Зводимо звук', 'Mixing the sound'],
+    'Собираем все записи в одну дорожку.': ['Збираємо всі записи в одну доріжку.', 'We put all the recordings together on one track.'],
+    'Очищаем голос': ['Очищаємо голос', 'Cleaning the voice'],
+    'Убираем шумы и подчищаем запись.': ['Прибираємо шуми та підчищаємо запис.', 'We remove noise and polish the recording.'],
+    'Выкладываем': ['Публікуємо', 'Publishing'],
+    'Публикуем готовую озвучку в Telegram и TikTok.': ['Публікуємо готове озвучення в Telegram і TikTok.', 'We publish the finished dub on Telegram and TikTok.'],
+    'Наш состав': ['Наш склад', 'Our team'],
+    '8 участников студии AniAlkashiDub.': ['8 учасників студії AniAlkashiDub.', '8 members of the AniAlkashiDub studio.'],
+    'Руководитель': ['Керівник', 'Team Lead'],
+    'Голос': ['Голос', 'Voice Actor'],
+    'Звукорежиссёр': ['Звукорежисер', 'Sound Engineer'],
+    'Сценарист': ['Сценарист', 'Scriptwriter'],
+    'Вопросы и ответы': ['Питання та відповіді', 'Questions & answers'],
+    'Коротко о студии и о том, как с нами связаться.': ['Коротко про студію та про те, як із нами зв’язатися.', 'A short intro to the studio and how to contact us.'],
+    'Как вступить в команду?': ['Як долучитися до команди?', 'How do I join the team?'],
+    'Где смотреть новые озвучки?': ['Де дивитися нові озвучення?', 'Where can I watch new dubs?'],
+    'Как вы выбираете, что озвучивать?': ['Як ви обираєте, що озвучувати?', 'How do you choose what to dub?'],
+    'Можно ли выкладывать вашу озвучку у себя?': ['Чи можна викладати ваше озвучення в себе?', 'Can I repost your dubs on my channel?'],
+    'Хочешь к нам?': ['Хочеш до нас?', 'Want to join us?'],
+    'Хочешь озвучивать, работать со звуком или писать сценарии? Напиши нам в Telegram, расскажем, как вступить в команду.': ['Хочеш озвучувати, працювати зі звуком чи писати сценарії? Напиши нам у Telegram, розповімо, як долучитися до команди.', 'Want to voice characters, work with sound or write scripts? Message us on Telegram and we’ll tell you how to join the team.'],
+    'Написать в Telegram': ['Написати в Telegram', 'Message on Telegram'],
+    '© 2026 AniAlkashiDub · Любительская студия озвучки аниме': ['© 2026 AniAlkashiDub · Аматорська студія озвучення аніме', '© 2026 AniAlkashiDub · Amateur anime dubbing studio'],
+    'Наверх': ['Нагору', 'Back to top']
+  };
+  var A = 'target="_blank" rel="noopener"';
+  var FAQ = [
+    ['Напишіть у Telegram <a href="https://t.me/xdakishiro" ' + A + '>@xdakishiro</a> і скажіть, ким хочете бути: голосом, звукорежисером чи сценаристом. Ми відповімо й розповімо, що робити далі.',
+     'Message us on Telegram <a href="https://t.me/xdakishiro" ' + A + '>@xdakishiro</a> and tell us who you want to be: a voice actor, sound engineer or scriptwriter. We’ll reply and explain what to do next.'],
+    ['Усі наші роботи виходять у <a href="https://t.me/anialkashidubbing" ' + A + '>Telegram-каналі</a> та в <a href="https://www.tiktok.com/@anialkashidubbing" ' + A + '>TikTok</a>. Підпишіться, щоб не пропустити нові.',
+     'All our works come out on our <a href="https://t.me/anialkashidubbing" ' + A + '>Telegram channel</a> and on <a href="https://www.tiktok.com/@anialkashidubbing" ' + A + '>TikTok</a>. Subscribe so you don’t miss new ones.'],
+    ['Обговорюємо з командою та беремо те, що хочеться озвучити. Для рофл-озвучення пишемо свій сценарій, для звичайного аніме шукаємо готовий переклад.',
+     'We discuss it with the team and pick what we feel like dubbing. For rofl dubs we write our own script, for regular anime we look for a ready translation.'],
+    ['Спершу напишіть нам у Telegram <a href="https://t.me/xdakishiro" ' + A + '>@xdakishiro</a> і домовимося.',
+     'Please message us first on Telegram <a href="https://t.me/xdakishiro" ' + A + '>@xdakishiro</a> and we’ll agree on it.']
+  ];
+  var ATTRS = ['aria-label', 'alt', 'title'];
+  var lang = 'ru';
+
+  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function tr(ru, idx) {
+    var v = T[norm(ru)];
+    return v ? v[idx - 1] : null;
+  }
+
+  function apply(scope) {
+    var idx = LANGS.indexOf(lang);
+    var tw = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null), n, list = [];
+    while ((n = tw.nextNode())) list.push(n);
+    list.forEach(function (node) {
+      var p = node.parentNode && node.parentNode.nodeName;
+      if (p === 'SCRIPT' || p === 'STYLE' || p === 'TITLE') return;
+      if (node.__ru === undefined) {
+        if (!norm(node.nodeValue)) return;
+        node.__ru = node.nodeValue;
+      }
+      var out = idx === 0 ? null : tr(node.__ru, idx);
+      if (idx === 0) node.nodeValue = node.__ru;
+      else if (out) node.nodeValue = node.__ru.replace(norm(node.__ru), out);
+    });
+    var els = scope.querySelectorAll ? scope.querySelectorAll('[aria-label],[alt],[title]') : [];
+    Array.prototype.forEach.call(els, function (el) {
+      if (el.classList.contains('lang')) return;
+      el.__ruAttr = el.__ruAttr || {};
+      ATTRS.forEach(function (a) {
+        if (!el.hasAttribute(a)) return;
+        if (el.__ruAttr[a] === undefined) el.__ruAttr[a] = el.getAttribute(a);
+        var out = idx === 0 ? el.__ruAttr[a] : tr(el.__ruAttr[a], idx);
+        if (out) el.setAttribute(a, out);
+      });
+    });
+    if (scope === document.body) {
+      Array.prototype.forEach.call(document.querySelectorAll('.faq-a'), function (el, i) {
+        if (el.__ruHTML === undefined) el.__ruHTML = el.innerHTML;
+        el.innerHTML = idx === 0 || !FAQ[i] ? el.__ruHTML : FAQ[i][idx - 1];
+      });
+    }
+  }
+
+  function setLang(l, save) {
+    if (LANGS.indexOf(l) < 0) l = 'ru';
+    lang = l;
+    document.documentElement.lang = l;
+    Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
+    });
+    apply(document.body);
+    if (save) { try { localStorage.setItem(LANG_KEY, l); } catch (e) {} }
+  }
+
+  window.aaApply = function (scope) { apply(scope); };
+
+  Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+  setLang(saved || 'ru', false);
+})();
+</script>
+
+<script>
+/* Тёмная тема: звёздное небо, падающие звёзды и плавное переключение (круговая волна от кнопки). */
+(function () {
+  var root = document.documentElement, btn = document.getElementById('themeToggle'), cv = document.getElementById('stars');
+  if (!btn || !cv) return;
+  var ctx = cv.getContext('2d'), KEY = 'anialkashi-theme', meta = document.querySelector('meta[name="theme-color"]');
+  var BAR = { light: '#ffffff', dark: '#04061a' };
+  var PAL = ['255,255,255', '255,255,255', '255,255,255', '198,214,255', '255,208,228', '255,238,205'];
+  var W = 0, H = 0, stars = [], meteors = [], spr = {}, raf = 0, last = 0, clock = 0, nextM = 2.5, busy = false, wasCalm = null;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+  function calm() { return root.classList.contains('calm'); }
+
+  function sprite(c) {
+    if (spr[c]) return spr[c];
+    var s = 64, k = document.createElement('canvas'), g, r;
+    k.width = k.height = s;
+    g = k.getContext('2d');
+    r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    r.addColorStop(0, 'rgba(' + c + ',1)');
+    r.addColorStop(0.18, 'rgba(' + c + ',0.55)');
+    r.addColorStop(0.5, 'rgba(' + c + ',0.12)');
+    r.addColorStop(1, 'rgba(' + c + ',0)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, s, s);
+    return (spr[c] = k);
+  }
+
+  function mk() {
+    var big = Math.random() < 0.06, mid = !big && Math.random() < 0.22, c = PAL[Math.floor(Math.random() * PAL.length)];
+    return {
+      x: Math.random(), y: Math.pow(Math.random(), 1.2),
+      r: big ? rand(1.5, 2.3) : mid ? rand(0.9, 1.4) : rand(0.45, 0.85),
+      a: big ? rand(0.85, 1) : mid ? rand(0.6, 0.9) : rand(0.35, 0.75),
+      sp: rand(0.6, 2.2), ph: rand(0, 6.28), z: big ? 0.07 : mid ? 0.04 : 0.02,
+      fill: 'rgb(' + c + ')', big: big, glow: big ? sprite(c) : null
+    };
+  }
+
+  function resize() {
+    var d = Math.min(window.devicePixelRatio || 1, 2), n;
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    n = Math.round(Math.min(240, Math.max(70, W * H / 6500)));
+    while (stars.length < n) stars.push(mk());
+    stars.length = n;
+  }
+
+  function draw() {
+    var i, s, x, y, a, L, still = calm(), par = still ? 0 : (window.pageYOffset || root.scrollTop || 0);
+    ctx.clearRect(0, 0, W, H);
+    for (i = 0; i < stars.length; i++) {
+      s = stars[i];
+      x = s.x * W;
+      y = (((s.y * H - par * s.z) % H) + H) % H;
+      a = s.a * (still ? 0.85 : 0.62 + 0.38 * Math.sin(clock * s.sp * 1.6 + s.ph));
+      if (s.big) {
+        L = s.r * 7;
+        ctx.globalAlpha = a;
+        ctx.drawImage(s.glow, x - L, y - L, L * 2, L * 2);
+        ctx.fillStyle = '#fff';
+        ctx.globalAlpha = a * 0.55;
+        ctx.fillRect(x - L * 0.9, y - 0.4, L * 1.8, 0.8);
+        ctx.fillRect(x - 0.4, y - L * 0.9, 0.8, L * 1.8);
+      } else {
+        ctx.globalAlpha = a;
+        ctx.fillStyle = s.fill;
+        ctx.fillRect(x - s.r, y - s.r, s.r * 2, s.r * 2);
+      }
+    }
+    for (i = 0; i < meteors.length; i++) {
+      s = meteors[i];
+      a = Math.max(0, Math.min(1, s.t / 6, (s.max - s.t) / 16));
+      var v = Math.sqrt(s.vx * s.vx + s.vy * s.vy), tx = s.x - s.vx / v * s.len, ty = s.y - s.vy / v * s.len;
+      var g = ctx.createLinearGradient(s.x, s.y, tx, ty);
+      g.addColorStop(0, 'rgba(255,255,255,' + 0.95 * a + ')');
+      g.addColorStop(0.35, 'rgba(255,205,228,' + 0.45 * a + ')');
+      g.addColorStop(1, 'rgba(255,205,228,0)');
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = g; ctx.lineWidth = 1.7; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.globalAlpha = a;
+      ctx.drawImage(sprite('255,255,255'), s.x - 7, s.y - 7, 14, 14);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function frame(ts) {
+    if (!last) last = ts;
+    var dt = Math.min((ts - last) / 16.667, 3), i, m, ang, sp;
+    last = ts;
+    clock += dt / 60;
+    if (clock > nextM && meteors.length < 2) {
+      nextM = clock + rand(5, 11);
+      ang = rand(0.4, 0.7); sp = rand(9, 14);
+      if (Math.random() < 0.5) ang = Math.PI - ang;
+      meteors.push({ x: rand(0.15, 0.95) * W, y: rand(0, 0.4) * H, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, t: 0, max: rand(40, 65), len: rand(90, 160) });
+    }
+    for (i = meteors.length - 1; i >= 0; i--) {
+      m = meteors[i];
+      m.x += m.vx * dt; m.y += m.vy * dt; m.t += dt;
+      if (m.t > m.max) meteors.splice(i, 1);
+    }
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+
+  function sync() {
+    stop();
+    if (!isDark()) return;
+    resize(); draw();
+    if (!calm() && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); }
+  }
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    if (meta) meta.setAttribute('content', BAR[t]);
+    sync();
+  }
+
+  function veilSwitch(next) {
+    var v = document.createElement('div');
+    v.className = 'theme-veil';
+    v.style.background = next === 'dark' ? '#0a0e24' : '#fff6fa';
+    document.body.appendChild(v);
+    v.getBoundingClientRect();
+    v.style.opacity = '1';
+    setTimeout(function () {
+      applyTheme(next);
+      v.style.transitionDuration = '.5s';
+      v.style.opacity = '0';
+      setTimeout(function () { v.remove(); busy = false; }, 520);
+    }, 320);
+  }
+
+  btn.addEventListener('click', function () {
+    if (busy) return;
+    var next = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    if (calm()) { applyTheme(next); return; }
+    busy = true;
+    if (document.startViewTransition) {
+      var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var rad = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      root.classList.add('theme-vt');
+      var vt = document.startViewTransition(function () { applyTheme(next); });
+      vt.ready.then(function () {
+        root.animate(
+          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 800, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(function () {});
+      vt.finished.then(function () {}, function () {}).then(function () { root.classList.remove('theme-vt'); busy = false; });
+    } else {
+      veilSwitch(next);
+    }
+  });
+
+  window.addEventListener('resize', function () { if (isDark()) { resize(); draw(); } });
+  document.addEventListener('visibilitychange', sync);
+  wasCalm = calm();
+  new MutationObserver(function () {
+    var c = calm();
+    if (c !== wasCalm) { wasCalm = c; sync(); }
+  }).observe(root, { attributes: true, attributeFilter: ['class'] });
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  applyTheme(saved === 'dark' ? 'dark' : 'light');
 })();
 </script>
 
