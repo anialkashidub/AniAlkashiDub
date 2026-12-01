@@ -867,8 +867,8 @@
   @media (max-width: 620px) {
     .garland li:nth-child(even) { display: none; }
   }
+  .calm .garland li::after { animation: none; }
   @media (prefers-reduced-motion: reduce) {
-    .garland li::after { animation: none; }
     .ny-toggle { transition: none; }
   }
 
@@ -923,6 +923,10 @@
       <a href="#team">Состав</a>
       <a href="#faq">Вопросы</a>
       <a href="#join">Набор</a>
+      <button type="button" class="ny-toggle" id="motionToggle" aria-pressed="true" title="Включить или выключить анимации">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+        Анимации
+      </button>
       <button type="button" class="ny-toggle" id="nyToggle" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>
         Новый год
@@ -1256,7 +1260,14 @@
   var btn = document.getElementById('nyToggle');
   var greet = document.getElementById('nyGreet');
   var STORE_KEY = 'anialkashi-ny';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOTION_KEY = 'anialkashi-motion';
+  // reduce = true значит анимации выключены. По умолчанию это решает системная настройка, кнопка «Анимации» её переопределяет.
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  try {
+    var savedMotion = localStorage.getItem(MOTION_KEY);
+    if (savedMotion === 'on') reduce = false;
+    else if (savedMotion === 'off') reduce = true;
+  } catch (e) {}
   var COLORS = ['#f9b4cd', '#fbc3d6', '#ffd0e0', '#f7a3c0', '#ffdbe8'];
   var PUSH_R = 120;
   var W = 0, H = 0, petals = [], flakes = [], bursts = [], last = 0, raf = 0, nyOn = false;
@@ -1514,20 +1525,20 @@
     });
   }
 
-  if (!reduce) {
-    window.addEventListener('pointermove', function (e) {
-      mx = e.clientX;
-      my = e.clientY;
-      mActive = true;
-    }, { passive: true });
-    window.addEventListener('pointerdown', function (e) {
-      var n = 9;
-      while (n--) bursts.push(makeBurst(e.clientX, e.clientY));
-      if (bursts.length > 60) bursts.splice(0, bursts.length - 60);
-    }, { passive: true });
-    root.addEventListener('mouseleave', function () { mActive = false; });
-    window.addEventListener('blur', function () { mActive = false; });
-  }
+  window.addEventListener('pointermove', function (e) {
+    if (reduce) return;
+    mx = e.clientX;
+    my = e.clientY;
+    mActive = true;
+  }, { passive: true });
+  window.addEventListener('pointerdown', function (e) {
+    if (reduce) return;
+    var n = 9;
+    while (n--) bursts.push(makeBurst(e.clientX, e.clientY));
+    if (bursts.length > 60) bursts.splice(0, bursts.length - 60);
+  }, { passive: true });
+  root.addEventListener('mouseleave', function () { mActive = false; });
+  window.addEventListener('blur', function () { mActive = false; });
 
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', function () {
@@ -1546,17 +1557,29 @@
     onScroll();
   }
 
-  if (!reduce && 'IntersectionObserver' in window) {
+  var motionBtn = document.getElementById('motionToggle');
+  var revealObs = null;
+
+  function stopReveal() {
+    if (revealObs) { revealObs.disconnect(); revealObs = null; }
+    Array.prototype.forEach.call(document.querySelectorAll('.rv'), function (el) {
+      el.classList.remove('rv', 'in');
+      el.style.removeProperty('--d');
+    });
+  }
+
+  function initReveal() {
+    if (reduce || revealObs || !('IntersectionObserver' in window)) return;
     var targets = document.querySelectorAll(
       '#works .sec-head > *, #works .work, #process .sec-head > *, #process .step, ' +
       '#team .sec-head > *, #team .member, #faq .sec-head > *, #faq details, ' +
       '#suggest .suggest > *, #join .join-text > *, #join .join-btn, .foot'
     );
-    var io = new IntersectionObserver(function (entries) {
+    var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         var el = en.target;
-        io.unobserve(el);
+        obs.unobserve(el);
         el.classList.add('in');
         var wait = 1000 + (parseFloat(el.style.getPropertyValue('--d')) || 0) * 1000;
         setTimeout(function () {
@@ -1565,14 +1588,41 @@
         }, wait);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    revealObs = obs;
     Array.prototype.forEach.call(targets, function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.95) return;
       var idx = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
       el.style.setProperty('--d', ((idx % 4) * 0.08).toFixed(2) + 's');
       el.classList.add('rv');
-      io.observe(el);
+      obs.observe(el);
     });
   }
+
+  function setMotion(on, save) {
+    reduce = !on;
+    root.classList.toggle('calm', reduce);
+    if (motionBtn) motionBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (save) {
+      try { localStorage.setItem(MOTION_KEY, on ? 'on' : 'off'); } catch (e) {}
+    }
+    if (on) {
+      start();
+      initReveal();
+    } else {
+      stop();
+      bursts.length = 0;
+      mActive = false;
+      stopReveal();
+      draw();
+    }
+  }
+
+  if (motionBtn) {
+    motionBtn.addEventListener('click', function () {
+      setMotion(reduce, true);
+    });
+  }
+  setMotion(!reduce, false);
 
   var saved = null;
   try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
