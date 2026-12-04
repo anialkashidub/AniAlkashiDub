@@ -278,8 +278,11 @@
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: clamp(12px, 2vw, 20px);
+  }
+  @media (max-width: 1000px) {
+    .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .member {
     position: relative;
@@ -1348,7 +1351,7 @@
         <div class="sec-head">
           <h2 id="team-title">Наш состав</h2>
           <div class="bar" aria-hidden="true"></div>
-          <p class="sec-sub">9 участников студии AniAlkashiDub.</p>
+          <p class="sec-sub">10 участников студии AniAlkashiDub.</p>
         </div>
         <ul class="team">
           <li class="member">
@@ -1411,6 +1414,13 @@
             <span class="avatar" aria-hidden="true">E</span>
             <span class="member-info">
               <span class="member-name">Echo</span>
+              <span class="roles"><span class="role">Голос</span></span>
+            </span>
+          </li>
+          <li class="member">
+            <span class="avatar" aria-hidden="true">Q</span>
+            <span class="member-info">
+              <span class="member-name">qiuspect</span>
               <span class="roles"><span class="role">Голос</span></span>
             </span>
           </li>
@@ -1925,7 +1935,7 @@
     'Выкладываем': ['Публікуємо', 'Publishing'],
     'Публикуем готовую озвучку в Telegram и TikTok.': ['Публікуємо готове озвучення в Telegram і TikTok.', 'We publish the finished dub on Telegram and TikTok.'],
     'Наш состав': ['Наш склад', 'Our team'],
-    '9 участников студии AniAlkashiDub.': ['9 учасників студії AniAlkashiDub.', '9 members of the AniAlkashiDub studio.'],
+    '10 участников студии AniAlkashiDub.': ['10 учасників студії AniAlkashiDub.', '10 members of the AniAlkashiDub studio.'],
     'Руководитель': ['Керівник', 'Team Lead'],
     'Голос': ['Голос', 'Voice Actor'],
     'Звукорежиссёр': ['Звукорежисер', 'Sound Engineer'],
