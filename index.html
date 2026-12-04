@@ -211,6 +211,7 @@
   .link:hover .arrow { transform: translateX(4px); }
 
   .link--main {
+    grid-column: 1 / -1;
     background: linear-gradient(135deg, #fcc9dc, var(--pink));
     border-color: #f6a8c4;
   }
@@ -354,7 +355,7 @@
   /* Раздел «Наши работы» */
   .works {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(12px, 2vw, 20px);
   }
   .work {
@@ -406,6 +407,7 @@
   }
   .work-text { max-width: 30ch; color: var(--ink-soft); }
   .work-btn {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -1198,6 +1200,17 @@
             </span>
             <svg class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
+
+          <a class="link" href="https://www.youtube.com/@AniAlkashiDub" target="_blank" rel="noopener">
+            <span class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>
+            </span>
+            <span class="txt">
+              <span class="name">YouTube</span>
+              <span class="handle">Канал студии · @AniAlkashiDub</span>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
         <button type="button" class="share-btn" data-share>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
@@ -1286,7 +1299,7 @@
         <div class="sec-head">
           <h2 id="works-title">Наши работы</h2>
           <div class="bar" aria-hidden="true"></div>
-          <p class="sec-sub">Все озвучки студии находятся в Telegram-канале и TikTok.</p>
+          <p class="sec-sub">Все озвучки студии находятся в Telegram-канале, TikTok и на YouTube.</p>
         </div>
         <div class="works">
           <a class="work work--main" href="https://t.me/anialkashidubbing" target="_blank" rel="noopener">
@@ -1308,6 +1321,18 @@
             </span>
             <span class="work-title">TikTok</span>
             <span class="work-text">Работы студии в нашем аккаунте.</span>
+            <span class="work-btn">Смотреть работы
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="work" href="https://www.youtube.com/@AniAlkashiDub" target="_blank" rel="noopener">
+            <svg class="work-bg" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>
+            <span class="work-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>
+            </span>
+            <span class="work-title">YouTube</span>
+            <span class="work-text">Озвучки студии на нашем YouTube-канале.</span>
             <span class="work-btn">Смотреть работы
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
@@ -1372,7 +1397,7 @@
           <li class="step step--final">
             <span class="step-num" aria-hidden="true">6</span>
             <h3>Выкладываем</h3>
-            <p>Публикуем готовую озвучку в Telegram и TikTok.</p>
+            <p>Публикуем готовую озвучку в Telegram, TikTok и на YouTube.</p>
           </li>
         </ol>
       </div>
@@ -1474,7 +1499,7 @@
           </details>
           <details>
             <summary>Где смотреть новые озвучки?</summary>
-            <p class="faq-a">Все наши работы выходят в <a href="https://t.me/anialkashidubbing" target="_blank" rel="noopener">Telegram-канале</a> и в <a href="https://www.tiktok.com/@anialkashidubbing" target="_blank" rel="noopener">TikTok</a>. Подпишитесь, чтобы не пропустить новые.</p>
+            <p class="faq-a">Все наши работы выходят в <a href="https://t.me/anialkashidubbing" target="_blank" rel="noopener">Telegram-канале</a>, в <a href="https://www.tiktok.com/@anialkashidubbing" target="_blank" rel="noopener">TikTok</a> и на <a href="https://www.youtube.com/@AniAlkashiDub" target="_blank" rel="noopener">YouTube</a>. Подпишитесь, чтобы не пропустить новые.</p>
           </details>
           <details>
             <summary>Как вы выбираете, что озвучивать?</summary>
@@ -1517,6 +1542,7 @@
     <span class="foot-links">
       <a href="https://t.me/anialkashidubbing" target="_blank" rel="noopener">Telegram</a>
       <a href="https://www.tiktok.com/@anialkashidubbing" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@AniAlkashiDub" target="_blank" rel="noopener">YouTube</a>
       <button type="button" class="foot-share" data-share>Поделиться сайтом</button>
     </span>
   </footer>
@@ -1943,7 +1969,9 @@
     'Аккаунт студии · @anialkashidubbing': ['Акаунт студії · @anialkashidubbing', 'Studio account · @anialkashidubbing'],
     'Логотип студии AniAlkashiDub': ['Логотип студії AniAlkashiDub', 'AniAlkashiDub studio logo'],
     'Наши работы': ['Наші роботи', 'Our works'],
-    'Все озвучки студии находятся в Telegram-канале и TikTok.': ['Усі озвучення студії є в Telegram-каналі та TikTok.', 'All of the studio’s dubs are on our Telegram channel and TikTok.'],
+    'Все озвучки студии находятся в Telegram-канале, TikTok и на YouTube.': ['Усі озвучення студії є в Telegram-каналі, TikTok і на YouTube.', 'All of the studio’s dubs are on our Telegram channel, TikTok and YouTube.'],
+    'Канал студии · @AniAlkashiDub': ['Канал студії · @AniAlkashiDub', 'Studio channel · @AniAlkashiDub'],
+    'Озвучки студии на нашем YouTube-канале.': ['Озвучення студії на нашому YouTube-каналі.', 'The studio’s dubs on our YouTube channel.'],
     'Telegram-канал': ['Telegram-канал', 'Telegram channel'],
     'Работы студии собраны в нашем канале.': ['Роботи студії зібрані в нашому каналі.', 'The studio’s works are collected in our channel.'],
     'Смотреть работы': ['Дивитися роботи', 'View works'],
@@ -1968,7 +1996,7 @@
     'Очищаем голос': ['Очищаємо голос', 'Cleaning the voice'],
     'Убираем шумы и подчищаем запись.': ['Прибираємо шуми та підчищаємо запис.', 'We remove noise and polish the recording.'],
     'Выкладываем': ['Публікуємо', 'Publishing'],
-    'Публикуем готовую озвучку в Telegram и TikTok.': ['Публікуємо готове озвучення в Telegram і TikTok.', 'We publish the finished dub on Telegram and TikTok.'],
+    'Публикуем готовую озвучку в Telegram, TikTok и на YouTube.': ['Публікуємо готове озвучення в Telegram, TikTok і на YouTube.', 'We publish the finished dub on Telegram, TikTok and YouTube.'],
     'Наш состав': ['Наш склад', 'Our team'],
     '10 участников студии AniAlkashiDub.': ['10 учасників студії AniAlkashiDub.', '10 members of the AniAlkashiDub studio.'],
     'Руководитель': ['Керівник', 'Team Lead'],
@@ -1991,8 +2019,8 @@
   var FAQ = [
     ['Напишіть у Telegram <a href="https://t.me/anialkashidubank_bot" ' + A + '>@anialkashidubank_bot</a> і скажіть, ким хочете бути: голосом, звукорежисером чи сценаристом. Ми відповімо й розповімо, що робити далі.',
      'Message us on Telegram <a href="https://t.me/anialkashidubank_bot" ' + A + '>@anialkashidubank_bot</a> and tell us who you want to be: a voice actor, sound engineer or scriptwriter. We’ll reply and explain what to do next.'],
-    ['Усі наші роботи виходять у <a href="https://t.me/anialkashidubbing" ' + A + '>Telegram-каналі</a> та в <a href="https://www.tiktok.com/@anialkashidubbing" ' + A + '>TikTok</a>. Підпишіться, щоб не пропустити нові.',
-     'All our works come out on our <a href="https://t.me/anialkashidubbing" ' + A + '>Telegram channel</a> and on <a href="https://www.tiktok.com/@anialkashidubbing" ' + A + '>TikTok</a>. Subscribe so you don’t miss new ones.'],
+    ['Усі наші роботи виходять у <a href="https://t.me/anialkashidubbing" ' + A + '>Telegram-каналі</a>, у <a href="https://www.tiktok.com/@anialkashidubbing" ' + A + '>TikTok</a> і на <a href="https://www.youtube.com/@AniAlkashiDub" ' + A + '>YouTube</a>. Підпишіться, щоб не пропустити нові.',
+     'All our works come out on our <a href="https://t.me/anialkashidubbing" ' + A + '>Telegram channel</a> , on <a href="https://www.tiktok.com/@anialkashidubbing" ' + A + '>TikTok</a> and on <a href="https://www.youtube.com/@AniAlkashiDub" ' + A + '>YouTube</a>. Subscribe so you don’t miss new ones.'],
     ['Обговорюємо з командою та беремо те, що хочеться озвучити. Для рофл-озвучення пишемо свій сценарій, для звичайного аніме шукаємо готовий переклад.',
      'We discuss it with the team and pick what we feel like dubbing. For rofl dubs we write our own script, for regular anime we look for a ready translation.'],
     ['Спершу напишіть нам у Telegram <a href="https://t.me/xdakishiro" ' + A + '>@xdakishiro</a> і домовимося.',
